@@ -1,0 +1,25 @@
+{
+  "services": [
+    {
+      "name": "local-api",
+      "host": "127.0.0.1",
+      "port": 8080,
+      "timeoutMs": 1500,
+      "description": "Primary HTTP API service"
+    },
+    {
+      "name": "postgres",
+      "host": "127.0.0.1",
+      "port": 5432,
+      "timeoutMs": 2000,
+      "description": "Local PostgreSQL instance"
+    },
+    {
+      "name": "redis",
+      "host": "127.0.0.1",
+      "port": 6379,
+      "timeoutMs": 1500,
+      "description": "Cache and queue broker"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report reproducible unexpected behavior in portwatch
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened vs. what you expected?
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: OS & .NET SDK version
+      placeholder: "e.g., Ubuntu 24.04 / .NET 8.0.404"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps
+      description: Exact command or library call and observed output
+    validations:
+      required: true
