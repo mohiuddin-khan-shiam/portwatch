@@ -311,7 +311,10 @@ public sealed class PortProber
             await client.ConnectAsync(host, port, timeoutCts.Token).ConfigureAwait(false);
             stopwatch.Stop();
 
-            var remoteAddress = (client.Client.RemoteEndPoint as IPEndPoint)?.Address.ToString();
+            var rawAddress = (client.Client.RemoteEndPoint as IPEndPoint)?.Address;
+            var remoteAddress = rawAddress is not null
+                ? (rawAddress.IsIPv4MappedToIPv6 ? rawAddress.MapToIPv4() : rawAddress).ToString()
+                : null;
             var latencyMs = Math.Round(stopwatch.Elapsed.TotalMilliseconds, 2);
             return (new ProbeSample(attempt, ProbeStatus.Open, latencyMs, null, timestamp), remoteAddress);
         }
